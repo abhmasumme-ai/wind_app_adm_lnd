@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark Mulling System | System Admin</title>
+  <link rel="icon" href="/company-logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <main id="loginView" class="login-view">
+    <section class="login-card">
+      <div class="login-brand">
+        <img class="brand-mark" src="/company-logo-mark.svg" alt="Dark Mulling System logo" width="64" height="64">
+        <div class="wordmark">dark mulling<b>.</b><small>system</small></div>
+      </div>
+      <h1 class="login-title">System Admin</h1>
+
+      <form id="loginForm">
+        <label for="identifier">Username or email</label>
+        <input id="identifier" autocomplete="username" placeholder="admin@example.com" required>
+
+        <label for="password">Password (at least 8 characters)</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="8"
+               maxlength="1024" placeholder="••••••••" required>
+
+        <button type="submit">Sign in</button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+  <main id="adminView" class="admin-view" hidden>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img class="brand-mark small" src="/company-logo-mark.svg" alt="Dark Mulling System logo" width="42" height="42">
+        <div class="wordmark">dark mulling<b>.</b><small>system</small></div>
+      </div>
+      <h1 class="topbar-title">System Admin Control</h1>
+      <div class="header-actions">
+        <span id="adminIdentity" class="identity"></span>
+        <button id="logoutButton" class="button secondary" type="button">Logout</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <nav class="admin-sidebar" aria-label="Admin navigation">
+        <button id="adminNavToggle" class="admin-nav-toggle" type="button"
+          aria-label="Open admin navigation" aria-expanded="false" aria-controls="adminSidebarLinks">
+          <span class="admin-hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <div id="adminSidebarLinks" class="admin-sidebar-links">
+          <p class="sidebar-heading">Navigation</p>
+          <button class="sidebar-link" type="button" data-admin-page="dashboard">Dashboard</button>
+          <button class="sidebar-link" type="button" data-admin-page="terminal">VPS Terminal</button>
+          <button class="sidebar-link" type="button" data-admin-page="users">Users</button>
+          <button class="sidebar-link" type="button" data-admin-page="payments">Payments</button>
+          <button class="sidebar-link" type="button" data-admin-page="devices">Device requests</button>
+          <button class="sidebar-link" type="button" data-admin-page="landing">Landing page</button>
+          <button class="sidebar-link" type="button" data-admin-page="settings">Settings</button>
+        </div>
+      </nav>
+
+      <div class="admin-page-content">
+        <div class="admin-page-view" data-admin-page-view="dashboard">
+    <section class="stats-grid" aria-label="Database status">
+      <article class="stat-card"><span>Database</span><strong id="databaseName">—</strong></article>
+      <article class="stat-card"><span>Database size</span><strong id="databaseSize">—</strong></article>
+      <article class="stat-card"><span>Users</span><strong id="userCount">—</strong></article>
+      <article class="stat-card"><span>Active sessions</span><strong id="activeSessions">—</strong></article>
+      <article class="stat-card"><span>System admins</span><strong id="projectAdminCount">—</strong></article>
+      <article class="stat-card"><span>Disabled users</span><strong id="disabledCount">—</strong></article>
+    </section>
+        </div>
+
+        <div class="admin-page-view" data-admin-page-view="terminal" hidden>
+    <section class="panel relay-terminal-panel">
+      <div class="panel-head">
+        <div>
+          <h2>VPS terminal</h2>
+          <p>Read-only output from this server. Refreshes automatically every 5 seconds.</p>
+        </div>
+        <div class="toolbar">
+          <span id="relayLogStatus" class="identity" aria-live="polite">Connecting…</span>
+          <button id="refreshRelayLogs" class="button secondary" type="button">Refresh</button>
+        </div>
+      </div>
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="terminal-title">root@vps-server: ~ — server output</span>
+          <span class="terminal-live"><i aria-hidden="true"></i>live</span>
+        </div>
+        <pre id="relayLogOutput" aria-label="VPS server log output" aria-live="polite">Loading server output…</pre>
+        <div class="terminal-prompt" aria-hidden="true"><span class="user">server@vps</span>:<span class="path">~</span>$<span class="terminal-cursor"></span></div>
+      </div>
+    </section>
+        </div>
+
+        <div class="admin-page-view" data-admin-page-view="settings" hidden>
+    <section class="panel token-panel">
+      <div class="panel-head">
+        <div>
+          <h2>EntitySports push token</h2>
+          <p>One global token is used by desktop app logins to connect to the live feed.</p>
+        </div>
+        <div class="token-status">
+          <span>Current status</span>
+          <strong id="entityPushTokenStatus">Checking…</strong>
+        </div>
+      </div>
+      <div class="token-settings">
+        <button id="editEntityPushToken" class="button secondary" type="button" hidden>
+          Edit token
+        </button>
+        <form id="entityPushTokenForm" class="token-form">
+          <div class="token-field">
+            <label for="entityPushToken">Global token</label>
+            <input id="entityPushToken" name="token" type="text" autocomplete="off"
+              spellcheck="false" placeholder="Enter the EntitySports token" required>
+          </div>
+          <button class="button primary" type="submit">Save token</button>
+          <button id="cancelEntityPushTokenEdit" class="button secondary" type="button" hidden>
+            Cancel
+          </button>
+        </form>
+        <p class="token-help">The saved token stays hidden until you choose Edit token. After changing it, desktop users must log out and back in to reconnect with the new token.</p>
+        <p id="entityPushTokenError" class="error" role="alert"></p>
+      </div>
+    </section>
+        </div>
+
+        <div class="admin-page-view" data-admin-page-view="users" hidden>
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>User management</h2>
+          <p>Manage regular user accounts and System Admin owner service keys.</p>
+        </div>
+        <div class="toolbar">
+          <button id="refreshButton" class="button secondary" type="button">Refresh</button>
+          <button id="createUserButton" class="button primary" type="button">Create user</button>
+        </div>
+      </div>
+
+      <p id="adminError" class="error panel-error" role="alert"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Role</th>
+              <th>Approved</th>
+              <th>Disabled</th>
+              <th>Sessions</th>
+              <th>Registered device</th>
+              <th>Subscription</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="panel token-panel owner-service-keys-panel">
+      <div class="panel-head">
+        <div>
+          <h2>System Admin service keys</h2>
+          <p>Permanent keys for all three engine categories, bound to this System Admin account.</p>
+        </div>
+        <button id="revealOwnerServiceKeys" class="button secondary" type="button">
+          Reveal / generate keys
+        </button>
+      </div>
+      <div class="owner-service-keys-content">
+        <p class="token-help">This creates any missing permanent keys for this System Admin account, then reveals them to copy into the matching desktop engine. These keys are separate from regular users’ purchased keys.</p>
+        <p id="ownerServiceKeysStatus" class="token-help" aria-live="polite">Keys are hidden until requested.</p>
+        <p id="ownerServiceKeysError" class="error" role="alert"></p>
+        <div id="ownerServiceKeysTableWrap" class="table-wrap" hidden>
+          <table class="owner-service-keys-table">
+            <thead><tr><th>Category</th><th>Service key</th><th>Expires</th><th>Action</th></tr></thead>
+            <tbody id="ownerServiceKeysTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+        </div>
+
+        <div class="admin-page-view" data-admin-page-view="user-actions" hidden>
+          <section class="panel user-action-panel">
+            <div class="panel-head user-action-panel-head">
+              <div>
+                <h2 id="userActionsTitle">Manage user</h2>
+                <p id="userActionsEmail" class="muted"></p>
+              </div>
+              <button id="backToUsersButton" class="button secondary" type="button">Back to users</button>
+            </div>
+
+            <div class="user-action-content">
+              <div class="user-action-summary">
+                <div><span>Role</span><strong id="userActionsRole"></strong></div>
+                <div><span>Full name</span><strong id="userActionsFullName"></strong></div>
+                <div><span>Country / city</span><strong id="userActionsLocation"></strong></div>
+                <div><span>Active sessions</span><strong id="userActionsSessions"></strong></div>
+                <div><span>Registered device</span><strong id="userActionsDevice"></strong></div>
+                <div><span>Subscription</span><strong id="userActionsSubscription"></strong></div>
+                <div><span>Subscription expires</span><strong id="userActionsSubscriptionExpiry"></strong></div>
+              </div>
+
+              <section class="user-purchase-details">
+                <p id="userDetailsStatus" class="muted" aria-live="polite"></p>
+                <h3>Purchased plans</h3>
+                <div class="table-wrap">
+                  <table class="user-plan-orders-table">
+                    <thead>
+                      <tr><th>Plan</th><th>Categories</th><th>Amount</th><th>Payment</th><th>Status</th><th>Submitted</th></tr>
+                    </thead>
+                    <tbody id="userPlanOrdersTable"></tbody>
+                  </table>
+                </div>
+
+                <h3>Service keys (read-only)</h3>
+                <p class="muted">Keys are unique and bound to this user account. They cannot be edited or transferred; an approved new plan purchase issues new keys.</p>
+                <div class="table-wrap">
+                  <table class="user-service-keys-table">
+                    <thead><tr><th>Category</th><th>Service key</th><th>Status</th><th>Expires</th></tr></thead>
+                    <tbody id="userServiceKeysTable"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <form id="userActionsForm" class="user-action-form">
+                <div class="user-action-status">
+                  <label class="checkbox"><input id="userActionApproved" type="checkbox"> Approved</label>
+                  <label class="checkbox"><input id="userActionDisabled" type="checkbox"> Disabled</label>
+                  <label class="checkbox">
+                    <input id="userActionAllowSecondDevice" type="checkbox">
+                    Allow the same service key on up to 3 devices simultaneously (System Admin approval)
+                  </label>
+                </div>
+                <p id="userActionsError" class="error" role="alert"></p>
+                <button id="saveUserActionsButton" class="button primary" type="submit">Save changes</button>
+              </form>
+
+              <div class="cms-subsection user-account-actions">
+                <h3>Account actions</h3>
+                <div class="user-action-buttons">
+                  <button id="resetUserPasswordButton" class="button secondary" type="button">Reset password</button>
+                  <button id="setUserDeviceButton" class="button secondary" type="button">Add device</button>
+                  <button id="deleteUserDeviceButton" class="button secondary" type="button">Delete device</button>
+                  <button id="setUserSubscriptionButton" class="button secondary" type="button">Set subscription</button>
+                  <button id="revokeUserSessionsButton" class="button secondary" type="button">Revoke sessions</button>
+                  <button id="deleteUserButton" class="button danger" type="button">Delete user</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="admin-page-view" data-admin-page-view="landing" hidden>
+    <section class="panel landing-cms-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Landing page content</h2>
+          <p>Edit and save each landing-page section independently. Brand logos are selected automatically.</p>
+        </div>
+      </div>
+      <form id="landingContentForm">
+        <p id="landingContentError" class="error" role="alert"></p>
+        <div class="cms-subsection" data-cms-section="home">
+          <h3>Brand and home section</h3>
+          <div class="cms-copy-grid">
+            <label>Brand name<input data-cms-copy="brand_name" maxlength="64" required></label>
+            <label>Hero label<input data-cms-copy="hero_kicker" maxlength="100" required></label>
+            <label>Hero title<input data-cms-copy="hero_title" maxlength="180" required></label>
+            <label class="cms-wide">Hero description<textarea data-cms-copy="hero_description" maxlength="1200" required></textarea></label>
+          </div>
+          <div class="cms-media-grid">
+            <label class="cms-upload-field">Spider X app logo (JPEG, PNG, WebP; max 5 MB)
+              <input id="cmsLogoFile" type="file" accept="image/jpeg,image/png,image/webp">
+              <img id="cmsLogoPreview" class="cms-media-preview" alt="Spider X app logo preview" hidden>
+              <button id="clearCmsLogo" class="button secondary" type="button">Remove logo</button>
+            </label>
+          </div>
+          <p id="cmsMediaStatus" class="message" aria-live="polite"></p>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="home"></p>
+            <button class="button primary" type="button" data-save-landing-section="home">Save home section</button>
+          </div>
+        </div>
+
+        <div class="cms-subsection" data-cms-section="home-video">
+          <h3>Home preview video</h3>
+          <div class="cms-media-grid">
+            <label class="cms-upload-field">Muted, autoplaying and looping Home video (MP4 or WebM; max 100 MB)
+              <input id="cmsHomeVideoFile" type="file" accept="video/mp4,video/webm">
+              <video id="cmsHomeVideoPreview" class="cms-media-preview" controls muted hidden></video>
+              <button id="clearCmsHomeVideo" class="button secondary" type="button">Remove home video</button>
+            </label>
+          </div>
+          <p id="cmsHomeVideoUploadStatus" class="message" aria-live="polite"></p>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="home-video"></p>
+            <button class="button primary" type="button" data-save-landing-section="home-video">Save Home video</button>
+          </div>
+        </div>
+
+        <div class="cms-subsection" data-cms-section="demo-video">
+          <h3>Watch app demo video</h3>
+          <div class="cms-media-grid">
+            <label class="cms-upload-field">Video opened by Watch app demo (MP4 or WebM; max 100 MB)
+              <input id="cmsVideoFile" type="file" accept="video/mp4,video/webm">
+              <video id="cmsVideoPreview" class="cms-media-preview" controls hidden></video>
+              <button id="clearCmsVideo" class="button secondary" type="button">Remove demo video</button>
+            </label>
+          </div>
+          <p id="cmsDemoVideoUploadStatus" class="message" aria-live="polite"></p>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="demo-video"></p>
+            <button class="button primary" type="button" data-save-landing-section="demo-video">Save demo video</button>
+          </div>
+        </div>
+
+        <div class="cms-subsection" data-cms-section="features">
+          <div class="cms-section-heading"><h3>App features</h3><button id="addCmsFeature" class="button secondary" type="button">Add feature</button></div>
+          <div class="cms-copy-grid">
+            <label>Features heading<input data-cms-copy="features_title" maxlength="120" required></label>
+            <label>Features introduction<input data-cms-copy="features_intro" maxlength="500" required></label>
+          </div>
+          <div id="cmsFeatures" class="cms-list"></div>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="features"></p>
+            <button class="button primary" type="button" data-save-landing-section="features">Save features section</button>
+          </div>
+        </div>
+
+        <div class="cms-subsection" data-cms-section="plans">
+          <h3>Plans section and prices (USD)</h3>
+          <div class="cms-copy-grid">
+            <label>Plan heading<input data-cms-copy="plan_title" maxlength="120" required></label>
+            <label>Plan description<textarea data-cms-copy="plan_description" maxlength="1000" required></textarea></label>
+          </div>
+          <div class="table-wrap">
+            <table class="cms-prices-table">
+              <thead><tr><th>Service keys</th><th>1 month</th><th>3 months</th><th>6 months</th><th>12 months</th></tr></thead>
+              <tbody>
+                <tr><th>1 key</th><td><input data-price-keys="1" data-price-months="1" type="number" min="1" max="1000000" required></td><td><input data-price-keys="1" data-price-months="3" type="number" min="1" max="1000000" required></td><td><input data-price-keys="1" data-price-months="6" type="number" min="1" max="1000000" required></td><td><input data-price-keys="1" data-price-months="12" type="number" min="1" max="1000000" required></td></tr>
+                <tr><th>2 keys</th><td><input data-price-keys="2" data-price-months="1" type="number" min="1" max="1000000" required></td><td><input data-price-keys="2" data-price-months="3" type="number" min="1" max="1000000" required></td><td><input data-price-keys="2" data-price-months="6" type="number" min="1" max="1000000" required></td><td><input data-price-keys="2" data-price-months="12" type="number" min="1" max="1000000" required></td></tr>
+                <tr><th>3 keys</th><td><input data-price-keys="3" data-price-months="1" type="number" min="1" max="1000000" required></td><td><input data-price-keys="3" data-price-months="3" type="number" min="1" max="1000000" required></td><td><input data-price-keys="3" data-price-months="6" type="number" min="1" max="1000000" required></td><td><input data-price-keys="3" data-price-months="12" type="number" min="1" max="1000000" required></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="plans"></p>
+            <button class="button primary" type="button" data-save-landing-section="plans">Save plans section</button>
+          </div>
+        </div>
+
+        <div class="cms-subsection" data-cms-section="download">
+          <h3>Download section</h3>
+          <div class="cms-copy-grid">
+            <label>Download heading<input data-cms-copy="download_title" maxlength="120" required></label>
+            <label>Download description<textarea data-cms-copy="download_description" maxlength="1000" required></textarea></label>
+          </div>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="download"></p>
+            <button class="button primary" type="button" data-save-landing-section="download">Save download section</button>
+          </div>
+        </div>
+
+        <div class="cms-subsection" data-cms-section="user-management">
+          <h3>User Management section</h3>
+          <div class="cms-copy-grid">
+            <label>Section heading<input data-cms-copy="user_management_title" maxlength="120" required></label>
+            <label>Section description<textarea data-cms-copy="user_management_description" maxlength="500" required></textarea></label>
+          </div>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="user-management"></p>
+            <button class="button primary" type="button" data-save-landing-section="user-management">Save User Management section</button>
+          </div>
+        </div>
+
+        <div class="cms-subsection" data-cms-section="contacts">
+          <div class="cms-section-heading"><h3>Contact section</h3><button id="addCmsContact" class="button secondary" type="button">Add contact method</button></div>
+          <div class="cms-copy-grid">
+            <label>Contact heading<input data-cms-copy="contact_title" maxlength="120" required></label>
+            <label>Contact description<textarea data-cms-copy="contact_description" maxlength="500" required></textarea></label>
+          </div>
+          <p class="muted">Telegram, WhatsApp, email, and live-chat logos are selected automatically.</p>
+          <div id="cmsContacts" class="cms-list"></div>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="contacts"></p>
+            <button class="button primary" type="button" data-save-landing-section="contacts">Save contacts section</button>
+          </div>
+        </div>
+
+        <div class="cms-subsection" data-cms-section="tutorials">
+          <div class="cms-section-heading"><h3>Tutorials</h3><button id="addCmsTutorial" class="button secondary" type="button">Add tutorial</button></div>
+          <div class="cms-copy-grid">
+            <label>Tutorial heading<input data-cms-copy="tutorial_title" maxlength="120" required></label>
+            <label>Tutorial description<textarea data-cms-copy="tutorial_description" maxlength="1000" required></textarea></label>
+          </div>
+          <p class="muted">Enter one instruction per line. Use the up/down controls to reorder tutorials.</p>
+          <div id="cmsTutorials" class="cms-list"></div>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="tutorials"></p>
+            <button class="button primary" type="button" data-save-landing-section="tutorials">Save tutorials section</button>
+          </div>
+        </div>
+
+        <div class="cms-subsection" data-cms-section="footer">
+          <h3>Footer and policies</h3>
+          <div class="cms-copy-grid">
+            <label>Footer introduction<textarea data-cms-copy="footer_description" maxlength="300" required></textarea></label>
+            <label>Footer risk notice<textarea data-cms-copy="risk_notice" maxlength="500" required></textarea></label>
+            <label class="cms-wide">Terms of Use<textarea data-cms-copy="terms_of_use_text" maxlength="5000" required></textarea></label>
+            <label class="cms-wide">Privacy Policy<textarea data-cms-copy="privacy_policy_text" maxlength="5000" required></textarea></label>
+            <label class="cms-wide">Refund / Payment Policy<textarea data-cms-copy="refund_policy_text" maxlength="4000" required></textarea></label>
+            <label class="cms-wide">Footer copyright<input data-cms-copy="footer_text" maxlength="200" required></label>
+          </div>
+          <div class="cms-save-row">
+            <p class="message" aria-live="polite" data-cms-status="footer"></p>
+            <button class="button primary" type="button" data-save-landing-section="footer">Save footer and policies</button>
+          </div>
+        </div>
+      </form>
+    </section>
+        </div>
+
+        <div class="admin-page-view" data-admin-page-view="payments" hidden>
+    <section class="panel landing-cms-panel">
+      <div class="panel-head">
+        <div>
+          <h2>User payment methods</h2>
+          <p>Configure how users pay for a plan. Enabled methods and their instructions appear in the user's account payment form.</p>
+        </div>
+      </div>
+      <div class="cms-subsection payment-methods-editor" data-cms-section="payments">
+        <div class="cms-section-heading">
+          <h3>Payment methods</h3>
+          <button id="addCmsPaymentMethod" class="button secondary" type="button">Add payment method</button>
+        </div>
+        <p class="muted">Visa, Mastercard, and Binance logos are selected automatically. Add payment instructions, a payment link, or a QR image, then enable the method.</p>
+        <div id="cmsPaymentMethods" class="cms-list"></div>
+        <div class="cms-save-row">
+          <p class="message" aria-live="polite" data-cms-status="payments"></p>
+          <button class="button primary" type="button" data-save-landing-section="payments">Save payment methods</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Payment approvals</h2>
+          <p>Check the transaction screenshot, then approve to issue the user’s category-bound service keys.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th><th>Plan</th><th>Categories</th><th>Payment</th>
+              <th>Reference</th><th>Requested</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="planOrdersTable"></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+
+        <div class="admin-page-view" data-admin-page-view="devices" hidden>
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Device permission requests</h2>
+          <p>Approving a request replaces the user’s registered device and revokes existing sessions.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>User</th><th>Current device</th><th>Requested device</th><th>Requested</th><th>Actions</th></tr></thead>
+          <tbody id="deviceRequestsTable"></tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="createDialog">
+    <form id="createUserForm" method="dialog">
+      <h2>Create user</h2>
+      <label for="newUsername">Username</label>
+      <input id="newUsername" required minlength="5" maxlength="32">
+
+      <label for="newEmail">Email</label>
+      <input id="newEmail" type="email" required>
+
+      <label for="newPassword">Password</label>
+      <input id="newPassword" type="password" required minlength="8" maxlength="1024">
+
+      <p class="dialog-sub">This account will sign in to the desktop app as a regular user.</p>
+
+      <label for="newSubscriptionPlan">Subscription plan</label>
+      <select id="newSubscriptionPlan">
+        <option value="">No plan</option>
+        <option value="monthly">Monthly — 30 days</option>
+        <option value="yearly">Yearly — 365 days</option>
+      </select>
+
+      <label class="checkbox"><input id="newApproved" type="checkbox" checked> Approved</label>
+      <label class="checkbox"><input id="newDisabled" type="checkbox"> Disabled</label>
+
+      <p id="createError" class="error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" data-close-dialog="createDialog">Cancel</button>
+        <button type="submit" class="button primary">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="subscriptionDialog">
+    <form id="subscriptionForm" method="dialog">
+      <h2>Set subscription</h2>
+      <p id="subscriptionUserName" class="dialog-sub"></p>
+      <input id="subscriptionUserId" type="hidden">
+      <label for="adminSubscriptionPlan">Plan</label>
+      <select id="adminSubscriptionPlan" required>
+        <option value="monthly">Monthly — 30 days</option>
+        <option value="yearly">Yearly — 365 days</option>
+      </select>
+      <label class="checkbox"><input id="extendSubscription" type="checkbox" checked> Extend from current expiry</label>
+      <p id="subscriptionError" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" data-close-dialog="subscriptionDialog">Cancel</button>
+        <button type="submit" class="button primary">Save subscription</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="passwordDialog">
+    <form id="passwordForm" method="dialog">
+      <h2>Reset password</h2>
+      <p id="passwordUserName" class="dialog-sub"></p>
+      <input id="passwordUserId" type="hidden">
+
+      <label for="resetPassword">New password</label>
+      <input id="resetPassword" type="password" required minlength="8" maxlength="1024">
+
+      <p id="passwordError" class="error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="button secondary" data-close-dialog="passwordDialog">Cancel</button>
+        <button type="submit" class="button primary">Reset</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="paymentProofDialog" class="proof-dialog">
+    <div class="proof-dialog-content">
+      <h2>Payment screenshot</h2>
+      <img id="paymentProofImage" alt="User-submitted payment screenshot">
+      <p id="paymentProofError" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button id="closePaymentProof" class="button secondary" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="142 32 96 96" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">Dark Mulling System logo</title>
+  <circle cx="190" cy="80" r="46" fill="#000"/>
+  <circle cx="190" cy="80" r="46" fill="none" stroke="#00e5ff" stroke-width="2"/>
+  <path d="M157 80 A33 33 0 0 1 223 80 A22 22 0 0 1 179 80 A11 11 0 0 1 201 80 A5.5 5.5 0 0 1 190 80" fill="none" stroke="#00e5ff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="190" cy="80" r="4.5" fill="#00e5ff"/>
+</svg>

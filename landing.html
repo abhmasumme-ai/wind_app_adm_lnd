@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Explore Spider X cricket automation, service plans, tutorials, and downloads.">
+  <title>darkmullingsystem</title>
+  <link rel="icon" href="/company-logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <div class="bg-orb orb-a" aria-hidden="true"></div>
+  <div class="bg-orb orb-b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="landing-topbar">
+      <a class="brand-lockup" href="#home" aria-label="Spider X home">
+        <img id="landingLogo" src="/company-logo-mark.svg" alt="Dark Mulling System logo" width="56" height="56">
+        <div class="wordmark" id="landingBrand">dark mulling<b>.</b><small>system</small></div>
+      </a>
+      <nav class="landing-actions" aria-label="Account actions">
+        <button type="button" data-auth-view="signup">Sign up</button>
+        <button type="button" data-auth-view="login">Log in</button>
+        <button id="landingUserButton" type="button" hidden>My account</button>
+        <button id="landingLogout" type="button" hidden>Log out</button>
+      </nav>
+    </div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <button id="primaryNavToggle" class="primary-nav-toggle" type="button"
+        aria-label="Open main navigation" aria-expanded="false" aria-controls="primaryNavLinks">
+        <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div id="primaryNavLinks" class="primary-nav-links">
+        <a href="#home">Home</a>
+        <a href="#user-management">User Management</a>
+        <a href="#plan">Plan</a>
+        <a href="#download">Download</a>
+        <a href="#tutorial">Tutorial</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="home" class="hero-section page-section">
+      <div class="hero-copy">
+        <span id="heroKicker" class="eyebrow">CRICKET AUTOMATION ENGINE</span>
+        <h1 id="heroTitle">Follow the match. Let Spider X handle the clicks.</h1>
+        <p id="heroDescription">
+          A Windows desktop tool for configured cricket markets, with separate
+          Delivery, Wicket and Batsman engines and account-bound service keys.
+        </p>
+        <div class="hero-actions">
+          <a class="button-link" href="#plan">Explore plans</a>
+          <button id="watchDemoButton" type="button" class="button-secondary">
+            Watch app demo
+          </button>
+        </div>
+        <ul class="hero-highlights">
+          <li>Three dedicated engine categories</li>
+          <li>Account-bound service keys</li>
+          <li>Manual payment review</li>
+        </ul>
+      </div>
+      <div class="demo-panel">
+        <div id="demoMedia" class="demo-placeholder" aria-label="App demo video placeholder">
+          <span class="play-symbol" aria-hidden="true"></span>
+          <strong>APP WALKTHROUGH</strong>
+          <span>Video coming soon</span>
+        </div>
+        <p id="homeDemoMessage" class="message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="page-section feature-section" aria-labelledby="featuresTitle">
+      <div class="section-heading">
+        <span class="eyebrow">ABOUT THE APP</span>
+        <h2 id="featuresTitle">One workspace for your cricket engines</h2>
+        <p id="featuresIntro" class="muted">Choose an engine that matches the market you use.</p>
+      </div>
+      <div id="featureGrid" class="feature-grid"></div>
+      <p class="feature-footnote">
+        A service key is tied to its owner account, engine category, and active plan period.
+      </p>
+    </section>
+
+    <section id="plan" class="page-section">
+      <div id="publicPlans" class="section-panel plan-price-panel">
+        <div class="section-heading">
+          <span class="eyebrow">SERVICE PLANS</span>
+          <h2 id="planTitle">Choose a plan that fits your setup</h2>
+          <p id="planDescription" class="muted">
+            Public visitors can compare prices. Sign up and log in to submit a
+            purchase; System Admin checks payment proof before keys are issued.
+          </p>
+        </div>
+        <div id="planCards" class="plan-cards" aria-live="polite">
+          <p class="plan-loading">Loading plans…</p>
+        </div>
+        <p id="planPricesStatus" class="message" aria-live="polite"></p>
+        <p class="fine-print">One distinct category is selected for each key. Available categories: Delivery, Wicket, and Batsman.</p>
+      </div>
+    </section>
+
+    <section id="download" class="page-section">
+      <div class="section-panel download-panel">
+        <div class="download-copy">
+          <span class="eyebrow">WINDOWS DESKTOP APP</span>
+          <h2 id="downloadTitle">Download Spider X</h2>
+          <p id="downloadDescription" class="muted">
+            Download access requires an account with at least one active,
+            System-Admin-approved service key. System Admin credentials also
+            work in the landing-page Log in form for a one-time free download.
+          </p>
+          <p id="downloadStatus" class="message" aria-live="polite">
+            Log in and get an active service key to download the Windows app.
+          </p>
+          <div class="download-actions">
+            <a id="downloadLink" class="download" href="/download"
+               download="DarkMullingSystemSetup.exe"
+               aria-disabled="false" data-ready="false" tabindex="0">
+              <span class="download-icon" aria-hidden="true">↓</span>
+              DOWNLOAD FOR WINDOWS
+            </a>
+            <button id="downloadPlanButton" type="button" class="button-secondary">
+              View service plans
+            </button>
+          </div>
+          <div class="platform-updates" aria-label="Upcoming platforms">
+            <p>More platforms coming soon</p>
+            <div class="platform-badges">
+              <span class="platform-badge"><strong>Android</strong><small>Coming soon</small></span>
+              <span class="platform-badge"><strong>macOS</strong><small>Coming soon</small></span>
+              <span class="platform-badge"><strong>Linux</strong><small>Coming soon</small></span>
+            </div>
+          </div>
+          <p class="fine-print">
+            Installer access is checked by the server. Windows is required;
+            Tesseract OCR is needed for clicker functionality.
+          </p>
+        </div>
+        <div class="download-art" aria-hidden="true">
+          <img id="downloadAppLogo" src="/landing-logo.png" alt="">
+          <span>SPIDER X</span>
+          <small>WINDOWS APP</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="tutorial" class="page-section">
+      <div class="section-heading">
+        <span class="eyebrow">APP TUTORIALS</span>
+        <h2 id="tutorialTitle">Step-by-step tutorial</h2>
+        <p id="tutorialDescription" class="muted">
+          Follow these guides to navigate and use the Spider X Windows control panel.
+          Screenshots use example values only; no live match or automation is shown.
+        </p>
+      </div>
+      <div id="tutorialGrid" class="tutorial-grid"></div>
+      <p id="tutorialMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="contact" class="page-section">
+      <div class="section-panel">
+        <div class="section-heading">
+          <span class="eyebrow">CONTACT</span>
+          <h2 id="contactTitle">Contact us</h2>
+          <p id="contactDescription" class="muted">Choose a contact channel.</p>
+        </div>
+        <div id="contactGrid" class="contact-grid"></div>
+        <p id="contactMessage" class="message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="user-management" class="page-section user-management-section">
+      <div class="section-heading">
+        <span class="eyebrow">ACCOUNT</span>
+        <h2 id="userManagementTitle">User Management</h2>
+        <p id="userManagementDescription" class="muted">Sign up or log in to buy plans, access tutorials, and manage your keys.</p>
+      </div>
+
+      <div id="publicView" class="auth-columns">
+        <div class="auth-switch" aria-label="Account options">
+          <button type="button" data-auth-view="signup" aria-pressed="true">Sign up</button>
+          <button type="button" data-auth-view="login" aria-pressed="false">Log in</button>
+        </div>
+
+        <section id="signupCard" class="card" aria-labelledby="signupTitle">
+          <div class="card-badge">SIGN UP</div>
+          <h3 id="signupTitle">Create your account</h3>
+          <p class="muted">Your account will be activated automatically after signup.</p>
+
+          <form id="signupForm" novalidate>
+            <div class="auth-fields">
+              <div class="auth-field">
+                <label for="fullName">Full name</label>
+                <input id="fullName" name="full_name" type="text" required minlength="2"
+                       maxlength="120" autocomplete="name" placeholder="Enter your full name">
+              </div>
+
+              <div class="auth-field">
+                <label for="country">Country</label>
+                <input id="country" name="country" type="text" required maxlength="100"
+                       autocomplete="country-name" placeholder="Enter your country">
+              </div>
+
+              <div class="auth-field">
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" required maxlength="100"
+                       autocomplete="address-level2" placeholder="Enter your city">
+              </div>
+
+              <div class="auth-field">
+                <label for="username">Username (5-32 characters)</label>
+                <input id="username" name="username" required minlength="5" maxlength="32"
+                       autocomplete="username" placeholder="Choose any username">
+              </div>
+
+              <div class="auth-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required maxlength="254"
+                       autocomplete="email" placeholder="you@example.com">
+              </div>
+
+              <div class="auth-field">
+                <label for="password">Password (at least 8 characters)</label>
+                <input id="password" name="password" type="password" required minlength="8"
+                       maxlength="1024" autocomplete="new-password" placeholder="Enter a password">
+              </div>
+
+              <div class="auth-field">
+                <label for="confirmPassword">Confirm password</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" required
+                       minlength="8" maxlength="1024" autocomplete="new-password"
+                       placeholder="Confirm your password">
+              </div>
+            </div>
+
+            <div class="agreement-control">
+              <input id="userAgreement" name="user_agreement" type="checkbox" required>
+              <label for="userAgreement">
+                I understand Spider X is an automated AI tool, not financial advice, and
+                does not guarantee results. I am responsible for how I use the app,
+                all financial decisions and transactions, and any resulting gains or
+                losses. I will comply with applicable laws.
+              </label>
+            </div>
+
+            <button id="signupButton" type="submit">Create account</button>
+            <p id="signupMessage" class="message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="loginCard" class="card" aria-labelledby="loginTitle" hidden>
+          <div class="card-badge">LOG IN</div>
+          <h3 id="loginTitle">Welcome back</h3>
+          <p class="muted">Log in to manage your account, device, plan, and service keys.</p>
+
+          <form id="landingLoginForm" novalidate>
+            <div class="auth-fields">
+              <div class="auth-field">
+                <label for="landingIdentifier">Username or email</label>
+                <input id="landingIdentifier" autocomplete="username" required
+                       placeholder="Username or email">
+              </div>
+
+              <div class="auth-field">
+                <label for="landingPassword">Password (at least 8 characters)</label>
+                <input id="landingPassword" type="password" autocomplete="current-password"
+                       required minlength="8" maxlength="1024" placeholder="Your password">
+              </div>
+            </div>
+
+            <button id="landingLoginButton" type="submit">Log in</button>
+            <p id="landingLoginMessage" class="message" aria-live="polite"></p>
+          </form>
+          <button id="showForgotPassword" type="button" class="button-secondary">
+            Forgot password?
+          </button>
+        </section>
+
+        <section id="forgotPasswordCard" class="card" aria-labelledby="forgotPasswordTitle" hidden>
+          <div class="card-badge">PASSWORD RECOVERY</div>
+          <h3 id="forgotPasswordTitle">Reset your password</h3>
+          <p class="muted">Enter the email address registered to your account. We will email a password reset code.</p>
+          <form id="forgotPasswordForm" novalidate>
+            <div class="auth-field">
+              <label for="resetEmail">Email</label>
+              <input id="resetEmail" type="email" required maxlength="254"
+                     autocomplete="email" placeholder="you@example.com">
+            </div>
+            <button id="sendResetCodeButton" type="submit">Send reset code</button>
+            <p id="forgotPasswordMessage" class="message" aria-live="polite"></p>
+          </form>
+          <button id="backToLoginFromForgot" type="button" class="button-secondary">
+            Back to log in
+          </button>
+        </section>
+
+        <section id="passwordResetCard" class="card" aria-labelledby="passwordResetTitle" hidden>
+          <div class="card-badge">PASSWORD RECOVERY</div>
+          <h3 id="passwordResetTitle">Verify code and reset password</h3>
+          <p id="passwordResetDescription" class="muted">
+            Enter the 6-digit code emailed to your account and choose a new password.
+          </p>
+          <form id="passwordResetForm" novalidate>
+            <div id="resetPasswordFields" class="auth-fields">
+              <div class="auth-field">
+                <label for="resetNewPassword">New password (at least 8 characters)</label>
+                <input id="resetNewPassword" type="password" required minlength="8"
+                       maxlength="1024" autocomplete="new-password">
+              </div>
+              <div class="auth-field">
+                <label for="resetConfirmPassword">Confirm new password</label>
+                <input id="resetConfirmPassword" type="password" required minlength="8"
+                       maxlength="1024" autocomplete="new-password">
+              </div>
+            </div>
+            <div id="resetConfirmationField" class="auth-field">
+              <label for="resetConfirmationCode">Email confirmation code</label>
+              <input id="resetConfirmationCode" type="text" required minlength="6"
+                     maxlength="6" pattern="[0-9]{6}" inputmode="numeric"
+                     autocomplete="one-time-code" placeholder="6-digit code">
+            </div>
+            <button id="completePasswordResetButton" type="submit">Reset password</button>
+            <p id="passwordResetMessage" class="message" aria-live="polite"></p>
+          </form>
+          <button id="resendResetConfirmation" type="button" class="button-secondary">
+            Resend code
+          </button>
+          <button id="backToLoginFromReset" type="button" class="button-secondary">
+            Back to log in
+          </button>
+        </section>
+
+        <section id="projectAdminLandingView" class="card" aria-labelledby="projectAdminLandingTitle" hidden>
+          <div class="card-badge">SYSTEM ADMIN</div>
+          <h3 id="projectAdminLandingTitle">System Admin detected</h3>
+          <p id="projectAdminLandingIdentity" class="muted"></p>
+          <p class="muted">
+            You are signed in for a one-time, download-only access. This does not
+            sign you in to the System Admin control panel.
+          </p>
+          <button id="projectAdminDownloadNow" type="button">Go to free app download</button>
+          <button id="projectAdminDownloadCancel" class="button-secondary"
+                  type="button" hidden>Cancel download access</button>
+          <p id="projectAdminLandingMessage" class="message" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section id="accountView" class="card account-view" hidden>
+        <div class="card-badge">ACCOUNT</div>
+        <h3 id="accountName">My account</h3>
+        <dl class="account-profile" aria-label="Account details">
+          <div><dt>Username</dt><dd id="accountUsername">—</dd></div>
+          <div><dt>Full name</dt><dd id="accountFullName">—</dd></div>
+          <div><dt>Email</dt><dd id="accountEmail">—</dd></div>
+          <div><dt>Country</dt><dd id="accountCountry">—</dd></div>
+          <div><dt>City</dt><dd id="accountCity">—</dd></div>
+          <div><dt>Subscription plan</dt><dd id="accountSubscription">—</dd></div>
+          <div><dt>Subscription expires</dt><dd id="accountSubscriptionExpiry">—</dd></div>
+        </dl>
+        <p id="accountDevicePolicy" class="device-policy" aria-live="polite"></p>
+
+        <div class="account-plan-layout">
+        <section class="plan-account-section account-buy-section">
+          <div class="card-badge">BUY A PLAN</div>
+          <h3>Service key plan</h3>
+          <p class="muted">
+            Choose one category for one key, or two different categories for two keys.
+            Selecting three keys automatically includes all three categories. Maximum: 3 keys.
+          </p>
+          <form id="planOrderForm" novalidate>
+            <label for="planKeyCount">Number of service keys</label>
+            <select id="planKeyCount" class="account-input" required>
+              <option value="1">1 key</option>
+              <option value="2">2 keys</option>
+              <option value="3">3 keys</option>
+            </select>
+
+            <label for="planDuration">Duration</label>
+            <select id="planDuration" class="account-input" required>
+              <option value="1">1 month</option>
+              <option value="3">3 months</option>
+              <option value="6">6 months</option>
+              <option value="12">12 months</option>
+            </select>
+
+            <fieldset id="planCategories" class="plan-categories">
+              <legend>Choose a different category for each key</legend>
+              <label><input type="checkbox" value="delivery"> Delivery</label>
+              <label><input type="checkbox" value="wicket"> Wicket</label>
+              <label><input type="checkbox" value="batsman"> Batsman</label>
+            </fieldset>
+
+            <p id="planPrice" class="plan-price" aria-live="polite">Plan price: —</p>
+
+            <label for="paymentMethod">Payment method</label>
+            <select id="paymentMethod" class="account-input" required>
+              <option value="visa">Visa</option>
+              <option value="mastercard">Mastercard</option>
+              <option value="binance">Binance Pay</option>
+            </select>
+            <div id="paymentInstructions" class="payment-instructions" aria-live="polite"></div>
+
+            <label for="paymentReference">Transaction ID / payment reference</label>
+            <input id="paymentReference" class="account-input" required maxlength="128"
+              autocomplete="off" placeholder="Enter the transaction reference">
+
+            <label for="paymentProof">Payment screenshot (JPEG, PNG, or WebP; max 3 MB)</label>
+            <input id="paymentProof" class="account-input" type="file"
+              accept="image/jpeg,image/png,image/webp" required>
+
+            <button id="submitPlanOrder" type="submit">Submit payment for review</button>
+            <p id="planOrderMessage" class="message" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="plan-account-section account-keys-section">
+          <div class="card-badge">YOUR SERVICE KEYS</div>
+          <h3>Active plans &amp; keys</h3>
+          <p class="muted">Keys are read-only and account-bound. Buy a new plan for new unique keys; another user cannot use your keys.</p>
+          <p id="activePlanSummary" class="plan-price" aria-live="polite">Checking active plans…</p>
+          <div class="table-wrap">
+            <table class="devices-table">
+              <thead>
+                <tr><th>Category</th><th>Service key</th><th>Active till</th><th></th></tr>
+              </thead>
+              <tbody id="serviceKeysTable"></tbody>
+            </table>
+          </div>
+        </section>
+        </div>
+
+        <section class="plan-account-section">
+          <div class="card-badge">PAYMENT HISTORY</div>
+          <h3>Plan requests</h3>
+          <div class="table-wrap">
+            <table class="devices-table plan-orders-table">
+              <thead>
+                <tr><th>Plan</th><th>Categories</th><th>Payment</th><th>Status</th><th>Submitted</th></tr>
+              </thead>
+              <tbody id="planOrdersTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="activeDevicesSection" class="active-devices-section">
+          <section id="deviceClaimPanel" class="device-claim" hidden>
+            <h3>Add or replace this device?</h3>
+            <p>
+              Device MAC: <strong id="deviceClaimMac"></strong>. Confirming replaces
+              the currently registered device.
+            </p>
+            <button id="claimDeviceButton" type="button">Add / replace device</button>
+            <p id="deviceClaimMessage" class="message" aria-live="polite"></p>
+          </section>
+
+          <div class="active-devices-heading">
+            <h3>Active devices</h3>
+            <button id="needDeviceApproval" class="device-approval-link" type="button">Need approval</button>
+          </div>
+          <div class="table-wrap">
+            <table class="devices-table">
+              <thead>
+                <tr><th>Device MAC</th><th>App sessions</th><th>Status</th></tr>
+              </thead>
+              <tbody id="devicesTable"></tbody>
+            </table>
+          </div>
+          <p id="accountMessage" class="message" aria-live="polite"></p>
+          <div class="account-actions">
+            <button id="deleteDeviceButton" class="danger-button" type="button">
+              Delete registered device
+            </button>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="footer-brand-link" href="#home">
+            <img id="footerLogo" src="/company-logo-mark.svg" alt="Dark Mulling System logo" width="44" height="44">
+            <div class="wordmark" id="footerBrand">dark mulling<b>.</b><small>system</small></div>
+          </a>
+          <p id="footerDescription">An automated AI tool for cricket-market workflows.</p>
+        </div>
+
+        <nav class="footer-column" aria-label="Footer quick links">
+          <h2>Quick links</h2>
+          <a href="#home">Home</a>
+          <a href="#plan">Plans</a>
+          <a href="#download">Download</a>
+          <a href="#tutorial">Tutorial</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-column">
+          <h2>Support</h2>
+          <div id="footerContacts" class="footer-links">
+            <span>Support channels coming soon.</span>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h2>Policies</h2>
+          <button type="button" data-policy="terms_of_use_text">Terms of Use</button>
+          <button type="button" data-policy="privacy_policy_text">Privacy Policy</button>
+          <button type="button" data-policy="refund_policy_text">Refund / Payment Policy</button>
+        </div>
+      </div>
+
+      <p id="footerRisk" class="footer-risk">
+        Spider X is an automated AI tool, not financial advice. Results are not
+        guaranteed. Users are responsible for their decisions and transactions.
+      </p>
+      <div class="footer-bottom">
+        <p id="landingFooter">© 2026 Spider X. All rights reserved.</p>
+        <p>A product by Dark Mulling System.</p>
+      </div>
+    </footer>
+
+    <dialog id="policyDialog" class="policy-dialog" aria-labelledby="policyDialogTitle">
+      <div class="policy-dialog-heading">
+        <h2 id="policyDialogTitle"></h2>
+        <button id="closePolicyDialog" type="button">Close</button>
+      </div>
+      <p id="policyDialogContent"></p>
+    </dialog>
+  </main>
+
+  <script src="/landing.js"></script>
+</body>
+</html>
