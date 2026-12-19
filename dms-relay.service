@@ -1,0 +1,23 @@
+[Unit]
+Description=Dark Mulling System relay
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=dms
+Group=dms
+WorkingDirectory=/opt/dms/app
+EnvironmentFile=/etc/dms/relay.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/dms/venv/bin/python /opt/dms/app/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/dms/app/logs /var/lib/dms/landing-media
+
+[Install]
+WantedBy=multi-user.target

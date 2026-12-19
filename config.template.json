@@ -1,0 +1,4 @@
+{
+  "relay_url": "__RELAY_URL__",
+  "local_port": 5000
+}
